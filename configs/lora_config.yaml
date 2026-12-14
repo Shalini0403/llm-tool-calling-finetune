@@ -1,0 +1,46 @@
+# LoRA / QLoRA config for the tool-calling fine-tune.
+# Referenced by scripts/train.py via --config configs/lora_config.yaml
+
+base_model: "Qwen/Qwen2.5-7B-Instruct"
+output_dir: "outputs/qwen2.5-7b-tool-calling-lora"
+
+data:
+  train_file: "data/processed/train.jsonl"
+  tools_file: "schemas/tools.json"
+  max_seq_length: 1024
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  # Standard attention + MLP projection module names for Qwen2-architecture
+  # models (same naming convention as Llama-family models). Verify these
+  # exist by running `print(model)` after loading if LoRA application fails
+  # with a "target module not found" style error.
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_compute_dtype: "bfloat16"
+
+training:
+  num_train_epochs: 3
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 0.0002
+  warmup_ratio: 0.03
+  lr_scheduler_type: "cosine"
+  logging_steps: 10
+  save_strategy: "epoch"
+  bf16: true
+  optim: "paged_adamw_8bit"
+  seed: 42

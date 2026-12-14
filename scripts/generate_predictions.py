@@ -93,7 +93,7 @@ def main():
     # don't require torch/transformers/peft to be installed at all.
     import torch
     from peft import PeftModel
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
     tools = load_tools_for_chat_template(args.tools)
 
@@ -102,6 +102,21 @@ def main():
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
+    # 4-bit quantization, matching train.py's config -- NOT loading the base
+    # model in full fp16 here: a 7B model in fp16 is ~14GB, which alone eats
+    # almost all of a T4's 14.56GB VRAM, leaving no headroom for the LoRA
+    # adapter or generation activations (this crashed with a CUDA OOM before
+    # this fix was added). It's also the methodologically correct choice
+    # regardless of memory: the adapter was trained (QLoRA) against a 4-bit
+    # quantized base, so evaluating it against that same quantization is the
+    # fair comparison -- not just a memory workaround.
+    bnb_config = BitsAndBytesConfig(
+        load_in_4bit=True,
+        bnb_4bit_quant_type="nf4",
+        bnb_4bit_use_double_quant=True,
+        bnb_4bit_compute_dtype=torch.float16,  # float16, not bfloat16: see lora_config.yaml's comment on T4
+    )
+
     model = AutoModelForCausalLM.from_pretrained(
         args.base_model,
         # Pinned to a single GPU, not "auto": on a multi-GPU box (Kaggle's
@@ -109,9 +124,7 @@ def main():
         # (meta device), which makes LoRA adapter injection extremely slow.
         # Also see train.py's device_map comment for the DataParallel angle.
         device_map={"": 0},
-        # float16, not bfloat16: T4 (Turing, compute capability 7.5) has no
-        # native bf16 tensor-core support -- see lora_config.yaml's comment.
-        dtype=torch.float16,
+        quantization_config=bnb_config,
     )
     if args.adapter:
         print(f"Loading LoRA adapter from {args.adapter} ...")

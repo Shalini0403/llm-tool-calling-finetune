@@ -1,0 +1,91 @@
+======================================================================
+DATA VALIDATION REPORT
+======================================================================
+Files scanned: 4
+  synthetic_batch_01.jsonl: 180 examples -> {'correct_single_tool': 100, 'no_tool_needed': 30, 'hallucination_trap': 20, 'ambiguous_needs_clarification': 15, 'multi_tool_needed': 15}
+  synthetic_batch_02.jsonl: 180 examples -> {'correct_single_tool': 100, 'no_tool_needed': 30, 'hallucination_trap': 20, 'ambiguous_needs_clarification': 15, 'multi_tool_needed': 15}
+  synthetic_batch_03.jsonl: 180 examples -> {'correct_single_tool': 100, 'no_tool_needed': 30, 'hallucination_trap': 20, 'ambiguous_needs_clarification': 15, 'multi_tool_needed': 15}
+  synthetic_batch_04.jsonl: 180 examples -> {'correct_single_tool': 100, 'no_tool_needed': 30, 'hallucination_trap': 20, 'ambiguous_needs_clarification': 15, 'multi_tool_needed': 15}
+
+Total examples: 720
+Category totals: {'correct_single_tool': 400, 'no_tool_needed': 120, 'hallucination_trap': 80, 'ambiguous_needs_clarification': 60, 'multi_tool_needed': 60}
+Unique IDs: 720
+Unique queries: 720
+
+--- HARD ERRORS: 0 ---
+  None.
+
+--- EXACT DUPLICATE QUERIES: 0 ---
+  None.
+
+--- NEAR-DUPLICATE QUERIES (ratio >= 0.9): 33 ---
+  NEAR-DUP (0.96): "What's CRM's current stock price?" [[('synthetic_batch_03.jsonl:95', 'ex_0455')]]
+              vs       "What's QCOM's current stock price?" [[('synthetic_batch_04.jsonl:95', 'ex_0635')]]
+  NEAR-DUP (0.96): "Get AAPL's stock price and then convert that value from USD to INR." [[('synthetic_batch_01.jsonl:180', 'ex_0180')]]
+              vs       "Get AMZN's stock price and then convert that value from USD to INR." [[('synthetic_batch_02.jsonl:180', 'ex_0360')]]
+  NEAR-DUP (0.94): "What's IBM's current stock price?" [[('synthetic_batch_02.jsonl:95', 'ex_0275')]]
+              vs       "What's CRM's current stock price?" [[('synthetic_batch_03.jsonl:95', 'ex_0455')]]
+  NEAR-DUP (0.93): "What's MSFT's current stock price?" [[('synthetic_batch_01.jsonl:95', 'ex_0095')]]
+              vs       "What's IBM's current stock price?" [[('synthetic_batch_02.jsonl:95', 'ex_0275')]]
+  NEAR-DUP (0.93): "What's MSFT's current stock price?" [[('synthetic_batch_01.jsonl:95', 'ex_0095')]]
+              vs       "What's CRM's current stock price?" [[('synthetic_batch_03.jsonl:95', 'ex_0455')]]
+  NEAR-DUP (0.93): "What's IBM's current stock price?" [[('synthetic_batch_02.jsonl:95', 'ex_0275')]]
+              vs       "What's QCOM's current stock price?" [[('synthetic_batch_04.jsonl:95', 'ex_0635')]]
+  NEAR-DUP (0.93): "Calculate the square root of 729." [[('synthetic_batch_02.jsonl:86', 'ex_0266')]]
+              vs       "Calculate the square root of 2025." [[('synthetic_batch_03.jsonl:86', 'ex_0446')]]
+  NEAR-DUP (0.92): "Convert 500 GBP to USD and then to INR." [[('synthetic_batch_02.jsonl:178', 'ex_0358')]]
+              vs       "Convert 900 SGD to USD and then to INR." [[('synthetic_batch_04.jsonl:178', 'ex_0718')]]
+  NEAR-DUP (0.92): "Get TSLA's stock price and convert 1000 USD to INR." [[('synthetic_batch_02.jsonl:167', 'ex_0347')]]
+              vs       "Get ORCL's stock price and convert 2000 USD to INR." [[('synthetic_batch_03.jsonl:167', 'ex_0527')]]
+  NEAR-DUP (0.92): "Get TSLA's stock price and convert 1000 USD to INR." [[('synthetic_batch_02.jsonl:167', 'ex_0347')]]
+              vs       "Get ADBE's stock price and convert 1500 USD to INR." [[('synthetic_batch_04.jsonl:167', 'ex_0707')]]
+  NEAR-DUP (0.92): "How much is TSLA trading at right now?" [[('synthetic_batch_01.jsonl:93', 'ex_0093')]]
+              vs       "How much is SHOP trading at right now?" [[('synthetic_batch_04.jsonl:93', 'ex_0633')]]
+  NEAR-DUP (0.92): "How much is TSLA trading at right now?" [[('synthetic_batch_01.jsonl:93', 'ex_0093')]]
+              vs       "How much is PYPL trading at right now?" [[('synthetic_batch_03.jsonl:93', 'ex_0453')]]
+  NEAR-DUP (0.92): "How much is TSLA trading at right now?" [[('synthetic_batch_01.jsonl:93', 'ex_0093')]]
+              vs       "How much is NFLX trading at right now?" [[('synthetic_batch_02.jsonl:93', 'ex_0273')]]
+  NEAR-DUP (0.92): "How much is PYPL trading at right now?" [[('synthetic_batch_03.jsonl:93', 'ex_0453')]]
+              vs       "How much is SHOP trading at right now?" [[('synthetic_batch_04.jsonl:93', 'ex_0633')]]
+  NEAR-DUP (0.92): "How much is NFLX trading at right now?" [[('synthetic_batch_02.jsonl:93', 'ex_0273')]]
+              vs       "How much is PYPL trading at right now?" [[('synthetic_batch_03.jsonl:93', 'ex_0453')]]
+  NEAR-DUP (0.92): "What's the stock price of NVDA today?" [[('synthetic_batch_01.jsonl:99', 'ex_0099')]]
+              vs       "What's the stock price of ONGC today?" [[('synthetic_batch_03.jsonl:99', 'ex_0459')]]
+  NEAR-DUP (0.91): "What's MSFT's current stock price?" [[('synthetic_batch_01.jsonl:95', 'ex_0095')]]
+              vs       "What's QCOM's current stock price?" [[('synthetic_batch_04.jsonl:95', 'ex_0635')]]
+  NEAR-DUP (0.91): "Calculate the square root of 2025." [[('synthetic_batch_03.jsonl:86', 'ex_0446')]]
+              vs       "Calculate the square root of 3600." [[('synthetic_batch_04.jsonl:86', 'ex_0626')]]
+  NEAR-DUP (0.91): "What's the stock price of NVDA today?" [[('synthetic_batch_01.jsonl:99', 'ex_0099')]]
+              vs       "What's the stock price of COALINDIA today?" [[('synthetic_batch_04.jsonl:99', 'ex_0639')]]
+  NEAR-DUP (0.91): "What's the current price of META?" [[('synthetic_batch_02.jsonl:91', 'ex_0271')]]
+              vs       "What's the current price of ADBE?" [[('synthetic_batch_04.jsonl:91', 'ex_0631')]]
+  NEAR-DUP (0.91): "What's the current price of AAPL?" [[('synthetic_batch_01.jsonl:91', 'ex_0091')]]
+              vs       "What's the current price of ORCL?" [[('synthetic_batch_03.jsonl:91', 'ex_0451')]]
+  NEAR-DUP (0.91): "What's the current price of AAPL?" [[('synthetic_batch_01.jsonl:91', 'ex_0091')]]
+              vs       "What's the current price of META?" [[('synthetic_batch_02.jsonl:91', 'ex_0271')]]
+  NEAR-DUP (0.91): "What's the current price of AAPL?" [[('synthetic_batch_01.jsonl:91', 'ex_0091')]]
+              vs       "What's the current price of ADBE?" [[('synthetic_batch_04.jsonl:91', 'ex_0631')]]
+  NEAR-DUP (0.91): "Get me the stock price for TCS." [[('synthetic_batch_01.jsonl:92', 'ex_0092')]]
+              vs       "Get me the stock price for HCLTECH." [[('synthetic_batch_03.jsonl:92', 'ex_0452')]]
+  NEAR-DUP (0.91): "Check the stock price of ORCL and email it to me at me@email.com, subject 'ORCL Update'." [[('synthetic_batch_03.jsonl:176', 'ex_0536')]]
+              vs       "Check the stock price of ADBE and email it to me at me@email.com, subject 'ADBE Update'." [[('synthetic_batch_04.jsonl:176', 'ex_0716')]]
+  NEAR-DUP (0.91): "Check the stock price of INFY and email it to me at me@email.com, subject 'INFY Update'." [[('synthetic_batch_02.jsonl:176', 'ex_0356')]]
+              vs       "Check the stock price of ORCL and email it to me at me@email.com, subject 'ORCL Update'." [[('synthetic_batch_03.jsonl:176', 'ex_0536')]]
+  NEAR-DUP (0.91): "Check the stock price of INFY and email it to me at me@email.com, subject 'INFY Update'." [[('synthetic_batch_02.jsonl:176', 'ex_0356')]]
+              vs       "Check the stock price of ADBE and email it to me at me@email.com, subject 'ADBE Update'." [[('synthetic_batch_04.jsonl:176', 'ex_0716')]]
+  NEAR-DUP (0.91): "Check BABA's current share price." [[('synthetic_batch_02.jsonl:98', 'ex_0278')]]
+              vs       "Check UBER's current share price." [[('synthetic_batch_03.jsonl:98', 'ex_0458')]]
+  NEAR-DUP (0.91): "Check BABA's current share price." [[('synthetic_batch_02.jsonl:98', 'ex_0278')]]
+              vs       "Check SNAP's current share price." [[('synthetic_batch_04.jsonl:98', 'ex_0638')]]
+  NEAR-DUP (0.91): "Check AMZN's current share price." [[('synthetic_batch_01.jsonl:98', 'ex_0098')]]
+              vs       "Check SNAP's current share price." [[('synthetic_batch_04.jsonl:98', 'ex_0638')]]
+  NEAR-DUP (0.91): "Check AMZN's current share price." [[('synthetic_batch_01.jsonl:98', 'ex_0098')]]
+              vs       "Check BABA's current share price." [[('synthetic_batch_02.jsonl:98', 'ex_0278')]]
+  NEAR-DUP (0.91): "Calculate 18% tip on a 540 bill." [[('synthetic_batch_01.jsonl:90', 'ex_0090')]]
+              vs       "Calculate 12% tip on a 980 bill." [[('synthetic_batch_04.jsonl:90', 'ex_0630')]]
+  NEAR-DUP (0.90): "Calculate 20% of 12000 and convert that into EUR from USD." [[('synthetic_batch_02.jsonl:175', 'ex_0355')]]
+              vs       "Calculate 30% of 9000 and convert that into GBP from USD." [[('synthetic_batch_03.jsonl:175', 'ex_0535')]]
+
+======================================================================
+RESULT: PASSED -- no hard errors. Review duplicate warnings above.
+======================================================================

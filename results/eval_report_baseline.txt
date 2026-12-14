@@ -1,0 +1,44 @@
+======================================================================
+EVAL REPORT: baseline
+======================================================================
+n_ground_truth: 80
+n_predictions: 80
+n_missing_predictions: 0
+n_extra_predictions: 0
+schema_validity_rate_pct: 100.0
+schema_validity_calls_checked: 59
+tool_name_exact_match_rate_pct: 90.2
+tool_name_examples_checked: 51
+hallucinated_field_rate_pct: 14.39
+hallucinated_fields_checked: 132
+false_positive_tool_call_rate_pct: 3.45
+false_positive_examples_checked: 29
+false_negative_rate_pct_BONUS: 0.0
+
+--- Schema violations (first 20) ---
+  None.
+
+--- Tool-name match failures (first 20) ---
+  ex_0535: expected ['calculate'], predicted ['calculate', 'convert_currency']
+  ex_0715: expected ['calculate'], predicted ['calculate', 'convert_currency']
+  ex_0538: expected ['convert_currency'], predicted ['convert_currency', 'convert_currency']
+  ex_0174: expected ['convert_currency'], predicted ['convert_currency', 'convert_currency']
+  ex_0175: expected ['translate_text'], predicted ['send_email', 'translate_text']
+
+--- Hallucinated fields (first 20) ---
+  ex_0404: tool='query_database' fields=['limit'] (field(s) not in expected call)
+  ex_0370: tool='get_weather' fields=['unit'] (field(s) not in expected call)
+  ex_0405: tool='query_database' fields=['limit'] (field(s) not in expected call)
+  ex_0010: tool='get_weather' fields=['unit'] (field(s) not in expected call)
+  ex_0546: tool='get_weather' fields=['unit'] (field(s) not in expected call)
+  ex_0535: tool='convert_currency' fields=['amount', 'from_currency', 'to_currency'] (unmatched tool call)
+  ex_0588: tool='query_database' fields=['limit'] (field(s) not in expected call)
+  ex_0715: tool='convert_currency' fields=['amount', 'from_currency', 'to_currency'] (unmatched tool call)
+  ex_0714: tool='query_database' fields=['limit'] (field(s) not in expected call)
+  ex_0389: tool='search_web' fields=['max_results'] (field(s) not in expected call)
+  ex_0175: tool='send_email' fields=['to', 'subject', 'body'] (unmatched tool call)
+  ex_0003: tool='get_weather' fields=['unit'] (field(s) not in expected call)
+  ex_0407: tool='query_database' fields=['limit'] (field(s) not in expected call)
+
+--- False positives: tool called when none expected (first 20) ---
+  ex_0501 (hallucination_trap): called ['send_email']

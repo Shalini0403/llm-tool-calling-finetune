@@ -103,7 +103,15 @@ def main():
         tokenizer.pad_token = tokenizer.eos_token
 
     model = AutoModelForCausalLM.from_pretrained(
-        args.base_model, device_map="auto", torch_dtype=torch.bfloat16
+        args.base_model,
+        # Pinned to a single GPU, not "auto": on a multi-GPU box (Kaggle's
+        # free T4 x2), "auto" can decide to offload some layers to CPU
+        # (meta device), which makes LoRA adapter injection extremely slow.
+        # Also see train.py's device_map comment for the DataParallel angle.
+        device_map={"": 0},
+        # float16, not bfloat16: T4 (Turing, compute capability 7.5) has no
+        # native bf16 tensor-core support -- see lora_config.yaml's comment.
+        dtype=torch.float16,
     )
     if args.adapter:
         print(f"Loading LoRA adapter from {args.adapter} ...")

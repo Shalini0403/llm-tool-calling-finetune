@@ -26,11 +26,16 @@ lora:
     - up_proj
     - down_proj
 
+# NOTE: bfloat16 requires Ampere+ GPUs (compute capability 8.0+, e.g. A100).
+# Kaggle's free-tier T4 is Turing (compute capability 7.5) and has no native
+# bf16 tensor-core support -- using float16 throughout instead, which T4
+# supports fully. If you ever run this on an A100/newer GPU, bfloat16 is
+# the better choice there (wider dynamic range, less prone to overflow).
 quantization:
   load_in_4bit: true
   bnb_4bit_quant_type: "nf4"
   bnb_4bit_use_double_quant: true
-  bnb_4bit_compute_dtype: "bfloat16"
+  bnb_4bit_compute_dtype: "float16"
 
 training:
   num_train_epochs: 3
@@ -41,6 +46,7 @@ training:
   lr_scheduler_type: "cosine"
   logging_steps: 10
   save_strategy: "epoch"
-  bf16: true
+  bf16: false
+  fp16: true
   optim: "paged_adamw_8bit"
   seed: 42

@@ -121,7 +121,13 @@ def main():
     model = AutoModelForCausalLM.from_pretrained(
         base_model,
         quantization_config=bnb_config,
-        device_map="auto",
+        # Pinned to a single GPU rather than "auto": on a multi-GPU box
+        # (e.g. Kaggle's free T4 x2), "auto" shards the model's layers
+        # across both GPUs, which trl's SFTTrainer explicitly refuses
+        # (it doesn't support nn.DataParallel). A 7B model in 4-bit fits
+        # comfortably on one T4, so single-GPU is both sufficient and
+        # avoids that whole class of device-placement bug.
+        device_map={"": 0},
     )
     model = prepare_model_for_kbit_training(model)
 
@@ -165,10 +171,22 @@ def main():
         logging_steps=train_cfg["logging_steps"],
         save_strategy=train_cfg["save_strategy"],
         bf16=train_cfg["bf16"],
+        fp16=train_cfg.get("fp16", False),
         optim=train_cfg["optim"],
         seed=train_cfg["seed"],
         max_length=max_seq_length,
-        assistant_only_loss=True,  # mask loss to assistant turns only -- don't train on user queries
+        # NOTE: assistant_only_loss=True was tried first (the "correct"
+        # choice -- mask loss to assistant turns only, don't train on user
+        # queries) but on Qwen2.5-7B-Instruct's actual chat template it
+        # masked every single example to zero loss tokens (the template
+        # doesn't appear to emit the generation-span tags trl's masking
+        # relies on), which drops the entire dataset. Training on the full
+        # sequence instead is a well-established, widely-used fallback --
+        # slightly less sample-efficient (the model also sees loss on the
+        # user turn, which is harmless) but doesn't silently lose all data.
+        # Worth revisiting later if eval results suggest it's holding back
+        # quality, but not worth blocking training on right now.
+        assistant_only_loss=False,
         report_to=[],  # no wandb by default
     )
 
